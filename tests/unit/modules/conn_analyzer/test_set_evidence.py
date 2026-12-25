@@ -585,6 +585,9 @@ def test_data_exfiltration():
     assert evidence_1.profile.ip == "192.168.0.1"
     assert evidence_1.victim.value == flow.daddr
     assert evidence_1.victim.direction == Direction.DST
+    assert evidence_1.description == (
+        "Large data upload. 100.0 MBs sent to 10.0.0.1"
+    )
     call_args_2, _ = set_ev.db.set_evidence.call_args_list[1]
     evidence_2 = call_args_2[0]
     assert evidence_2.attacker.value == "10.0.0.1"
@@ -592,3 +595,6 @@ def test_data_exfiltration():
     assert evidence_2.profile.ip == "10.0.0.1"
     assert evidence_2.victim.value == flow.saddr
     assert evidence_2.victim.direction == Direction.SRC
+    assert evidence_2.description == (
+        "Large data upload. 100.0 MBs received from 192.168.0.1"
+    )

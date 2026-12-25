@@ -539,7 +539,9 @@ class SetEvidenceHelper:
             ),
             threat_level=ThreatLevel.HIGH,
             confidence=0.6,
-            description=description,
+            description=(
+                f"Large data upload. {src_mbs} MBs received from {saddr}"
+            ),
             profile=ProfileID(ip=daddr),
             timewindow=TimeWindow(number=twid_number),
             uid=uids,
